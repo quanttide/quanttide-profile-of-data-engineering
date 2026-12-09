@@ -1,0 +1,45 @@
+{
+  "bundle": "cpi-monthly-index-20261209T113811Z",
+  "recipe": "cpi-monthly-index",
+  "generated_at": "2026-12-09T11:38:11Z",
+  "progress": "5/5",
+  "files": [
+    {
+      "name": "recipe.json",
+      "bytes": 1146,
+      "sha256": "6bfe65bf5472f0248555034cd24cfc61f61ee4a045f6eadf38180847e4cd4fc7"
+    },
+    {
+      "name": "dataset.json",
+      "bytes": 3234,
+      "sha256": "50e93ae9fe48b66ee80e3fbf344678b22f493cf8b7eaaaf9d9f8acb9e64a1204"
+    }
+  ],
+  "judgments": [
+    {
+      "criterion": "reachable",
+      "passed": true,
+      "evidence": "https://datacenter-web.eastmoney.com/api/data/v1/get → 200（131ms）；解析出 12 个月度点"
+    },
+    {
+      "criterion": "series-window",
+      "passed": true,
+      "evidence": "近 12 个月齐全，2025-12 至 2026-11，无缺口（共 12 个点）"
+    },
+    {
+      "criterion": "values-numeric",
+      "passed": true,
+      "evidence": "共 12 个点；缺测 0 个；数值解析失败 0 个；样本 2026-11 原始值 100.6 → 100.6"
+    },
+    {
+      "criterion": "fields",
+      "passed": true,
+      "evidence": "共 12 个点；期别/指标/数值/口径/来源缺任一项的 0 个"
+    },
+    {
+      "criterion": "provenance",
+      "passed": true,
+      "evidence": "来源标注恒为「国家统计局（东方财富数据中心转载）」的点 12/12；漏写转载链路的 0 个"
+    }
+  ]
+}

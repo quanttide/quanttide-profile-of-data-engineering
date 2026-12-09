@@ -1,0 +1,38 @@
+{
+  "recipe": {
+    "slug": "cpi-monthly-index",
+    "name": "CPI 月度指数采集",
+    "acceptance": [
+      {
+        "id": "reachable",
+        "standard": "转载库接口能返回数据",
+        "check": "请求取数接口并解析出月度点",
+        "evidence": "状态码、耗时、解析出的点数"
+      },
+      {
+        "id": "series-window",
+        "standard": "近 12 个月齐全",
+        "check": "以末点往前推 12 个月查缺口",
+        "evidence": "缺哪些期别"
+      },
+      {
+        "id": "values-numeric",
+        "standard": "每个点的数值能解析为数字",
+        "check": "逐点解析，缺测与失败分开数",
+        "evidence": "缺测数、解析失败数、一个样本"
+      },
+      {
+        "id": "fields",
+        "standard": "期别/指标/数值/口径/来源都不缺",
+        "check": "逐点数字段",
+        "evidence": "缺任一项的条数"
+      },
+      {
+        "id": "provenance",
+        "standard": "来源标注写清转载链路",
+        "check": "逐点核来源串，漏写转载即不通过",
+        "evidence": "异常条数"
+      }
+    ]
+  }
+}
