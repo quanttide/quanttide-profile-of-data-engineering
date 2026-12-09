@@ -40,9 +40,13 @@ datacenter-web.eastmoney.com/api/data/v1/get
 | `unit` | 计量口径 | 恒为「上年同月=100」 |
 | `source` | 数据来源 | 恒为「国家统计局（东方财富数据中心转载）」，转载链路不省略 |
 
+## 图表
+
+`chart.svg` 是按本期 `dataset.json` 绘的 12 期折线：横轴为统计期别，纵轴为指数值，虚线 100 表示与上年同月持平。数据变了就按 `dataset.json` 重绘，图不单独维护。
+
 ## 验收
 
-五条标准由契约给（见 `recipe.json`），每条的判定与证据落在 `manifest.json`。2026-12-09 本轮实测：
+五条标准由契约给（见 `contract.json`），每条的判定与证据落在 `manifest.json`。2026-12-09 本轮实测：
 
 | 标准 | 结论 | 证据 |
 |---|---|---|
