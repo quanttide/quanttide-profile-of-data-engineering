@@ -1,25 +1,25 @@
 {
-  "bundle": "cpi-monthly-index-20261209T113811Z",
+  "bundle": "cpi-monthly-index-20261209T114628Z",
   "recipe": "cpi-monthly-index",
-  "generated_at": "2026-12-09T11:38:11Z",
+  "generated_at": "2026-12-09T11:46:28Z",
   "progress": "5/5",
   "files": [
     {
-      "name": "recipe.json",
+      "name": "contract.json",
       "bytes": 1146,
       "sha256": "6bfe65bf5472f0248555034cd24cfc61f61ee4a045f6eadf38180847e4cd4fc7"
     },
     {
       "name": "dataset.json",
       "bytes": 3234,
-      "sha256": "50e93ae9fe48b66ee80e3fbf344678b22f493cf8b7eaaaf9d9f8acb9e64a1204"
+      "sha256": "14b301bc0ce756c648dd315ffee5adc6dcf4c6102c8d7d2f04ce7deffb98ca18"
     }
   ],
   "judgments": [
     {
       "criterion": "reachable",
       "passed": true,
-      "evidence": "https://datacenter-web.eastmoney.com/api/data/v1/get → 200（131ms）；解析出 12 个月度点"
+      "evidence": "取数入口 python3 fetch_cpi.py --stdout → 181ms；解析出记录 0 条、序列点 12 个"
     },
     {
       "criterion": "series-window",
@@ -34,12 +34,12 @@
     {
       "criterion": "fields",
       "passed": true,
-      "evidence": "共 12 个点；期别/指标/数值/口径/来源缺任一项的 0 个"
+      "evidence": "共 12 条产出（记录 0、序列点 12）；缺字段的 0 条"
     },
     {
       "criterion": "provenance",
       "passed": true,
-      "evidence": "来源标注恒为「国家统计局（东方财富数据中心转载）」的点 12/12；漏写转载链路的 0 个"
+      "evidence": "来源标注与声明的「国家统计局（东方财富数据中心转载）」一致 12/12；不一致 0 个，其中漏写转载链路 0 个"
     }
   ]
 }

@@ -94,6 +94,7 @@ def parse(payload):
 def main():
     ap = argparse.ArgumentParser(description="取 CPI 月度序列写 dataset.json")
     ap.add_argument("--out", default=str(HERE / "dataset.json"), help="输出路径，默认同目录 dataset.json")
+    ap.add_argument("--stdout", action="store_true", help="打到标准输出，不写文件（数据云按此约定调用）")
     args = ap.parse_args()
 
     url = request_url()
@@ -106,8 +107,13 @@ def main():
         "records": [],
         "series": points,
     }
+    text = json.dumps(dataset, ensure_ascii=False, indent=2) + "\n"
+    if args.stdout:
+        # 数据云按「入口脚本把结果 JSON 打到 stdout」的约定调用，不落文件
+        print(text, end="")
+        return
     out = Path(args.out)
-    out.write_text(json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out.write_text(text, encoding="utf-8")
     print(f"已写 {out}：{len(points)} 期，{points[0]['period']} 至 {points[-1]['period']}")
 
 
