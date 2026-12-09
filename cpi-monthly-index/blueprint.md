@@ -42,7 +42,15 @@ datacenter-web.eastmoney.com/api/data/v1/get
 
 ## 图表
 
-`chart.svg` 是按本期 `dataset.json` 绘的 12 期折线：横轴为统计期别，纵轴为指数值，虚线 100 表示与上年同月持平。数据变了就按 `dataset.json` 重绘，图不单独维护。
+`chart.svg` 是按本期 `dataset.json` 绘的 12 期折线：横轴为统计期别，纵轴为指数值，虚线 100 表示与上年同月持平。
+
+画图脚本 `draw_chart.py` 与本目录同级，只用标准库：
+
+```bash
+python3 draw_chart.py
+```
+
+数据变了重跑即可，图不单独维护。纵轴不从 0 起、基准线单画、低点标签下移，这三条画法写在脚本头部注释里，改图前先读那几条理由。
 
 ## 验收
 

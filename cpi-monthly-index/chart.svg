@@ -17,8 +17,8 @@
 <line x1="78" y1="112.0" x2="1006" y2="112.0" stroke="#c9ced8" stroke-width="1" stroke-dasharray="3 4"/>
 <text x="66" y="117.0" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="14" fill="#5b626d">101.6</text>
 <text x="1006" y="459.6" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#8d94a1">100 = 与上年同月持平</text>
-<polyline points="78.0,289.8 162.4,423.1 246.7,178.7 331.1,245.3 415.5,200.9 499.8,200.9 584.2,245.3 668.5,356.4 752.9,289.8 837.3,267.6 921.6,312.0 1006.0,334.2" fill="none" stroke="#1f6feb" stroke-width="2.6" stroke-linejoin="round"/>
 <polygon points="78,512.0 78.0,289.8 162.4,423.1 246.7,178.7 331.1,245.3 415.5,200.9 499.8,200.9 584.2,245.3 668.5,356.4 752.9,289.8 837.3,267.6 921.6,312.0 1006.0,334.2 1006,512.0" fill="#1f6feb" opacity="0.07"/>
+<polyline points="78.0,289.8 162.4,423.1 246.7,178.7 331.1,245.3 415.5,200.9 499.8,200.9 584.2,245.3 668.5,356.4 752.9,289.8 837.3,267.6 921.6,312.0 1006.0,334.2" fill="none" stroke="#1f6feb" stroke-width="2.6" stroke-linejoin="round"/>
 <circle cx="78.0" cy="289.8" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
 <text x="78.0" y="275.8" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">100.8</text>
 <circle cx="162.4" cy="423.1" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
@@ -57,5 +57,5 @@
 <text x="921.6" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-10</text>
 <text x="1006.0" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-11</text>
 <line x1="78" y1="580" x2="1006" y2="580" stroke="#e5e8ee" stroke-width="1"/>
-<text x="78" y="604" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="12.5" fill="#8d94a1">来源：国家统计局（东方财富数据中心转载）· 配方 cpi-monthly-index · 采集于 2026-12-09T11:38:11Z</text>
+<text x="78" y="604" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="12.5" fill="#8d94a1">来源：国家统计局（东方财富数据中心转载） · 采集于 2026-12-09T11:38:11Z</text>
 </svg>
