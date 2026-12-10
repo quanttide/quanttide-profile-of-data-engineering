@@ -1,5 +1,0 @@
-{
-  "collect": ["python3", "fetch_cpi.py", "--stdout"],
-  "window": 12,
-  "source": "国家统计局（东方财富数据中心转载）"
-}
