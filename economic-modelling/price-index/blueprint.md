@@ -41,6 +41,24 @@ price-index/
 
 第二条路径是国家统计局自身。直连接口 `easyquery.htm` 对非白名单来源一律 403（原因见上）。akshare 的 `macro_china_nbs_nation` 与 `macro_china_nbs_region` 走的是目录树加会话的路线，绕开封锁；该路线能否取到分项 CPI 尚需实测，是分项供给的前提。
 
+### 配方声明 verify.json
+
+`verify.json` 是这条配方自己的声明：怎么跑、按什么判。它不是数据，也不进交付包。
+
+```json
+{
+  "collect": ["python3", "processors/fetch_cpi.py", "--stdout"],
+  "window": 12,
+  "source": "国家统计局（东方财富数据中心转载）"
+}
+```
+
+- `collect`：取数入口命令，相对配方目录执行，脚本要把结果 JSON 打到 stdout；
+- `window`：判定「近几个月齐全」用几个月，0 表示不判窗口；
+- `source`：判定来源标注必须等于哪串，空表示不校验来源。
+
+平台只按声明执行，不持有配方实现：没有这份声明就不跑这条配方；声明里缺 window 或 source，判定如实写「配方没有声明窗口/来源串」，工具不替配方猜。改取数入口或改窗口、来源，改这份声明。
+
 ### 字段映射
 
 接口每期一行 13 个字段，三档地域 × 四种口径：
