@@ -1,0 +1,87 @@
+{
+  "recipe": "psid-variable-coverage",
+  "category": "economic-modelling",
+  "unit": "psid",
+  "intent": "为研究者做研究第一步的可行性分析，交付一张变量×年份的可用性与缺失率表；只做变量层面的元数据与统计，不碰原始微观数据。",
+  "decisions": [
+    {
+      "id": "delivery-form",
+      "requirement": "交付形态",
+      "decision": "narrow",
+      "scope": "只交付结构化表，不做站点",
+      "reason": "曾设想的 HTML 站点底层数据一大就笨重（大几十 MB），全量整理计划已放弃",
+      "affects": ["blueprint.md:交付形态", "contract.md:交付要求"]
+    },
+    {
+      "id": "raw-data",
+      "requirement": "原始数据",
+      "decision": "defer",
+      "scope": "不下载、不托管原始微观数据",
+      "reason": "交付的是变量层面的可用性与统计，不是数据本体",
+      "affects": ["requirement.md:非目标"]
+    },
+    {
+      "id": "blocked-vs-failed",
+      "requirement": "可达性",
+      "decision": "commit",
+      "scope": "官网 403 记「被挡」，与「失败」分开",
+      "reason": "本机直连 403 是网络环境问题，不是配方能力缺陷，混在一起会误判",
+      "affects": ["blueprint.md:可达性", "contract.json:acceptance.reachable"]
+    },
+    {
+      "id": "unavailable-rows",
+      "requirement": "逐年可用性",
+      "decision": "commit",
+      "scope": "不可用的年份留行标 false，不删行",
+      "reason": "缺席本身是信息，删行会让覆盖算不清",
+      "affects": ["contract.json:output.available", "contract.md:验收标准.coverage"]
+    },
+    {
+      "id": "categorical-blank",
+      "requirement": "逐年统计",
+      "decision": "commit",
+      "scope": "分类变量统计整列留空，不硬算",
+      "reason": "均值中位数对分类变量无意义，硬算出来是假数",
+      "affects": ["contract.json:output.mean", "contract.md:口径规则"]
+    },
+    {
+      "id": "verbatim-labels",
+      "requirement": "变量清单",
+      "decision": "commit",
+      "scope": "官网原文逐字保留，不翻译不改写",
+      "reason": "研究者按变量名对官网，改写就对不上",
+      "affects": ["contract.json:output.label", "contract.md:口径规则"]
+    }
+  ],
+  "open": [
+    {
+      "id": "category-name",
+      "topic": "类别归属",
+      "status": "暂填「dataset-profile 数据集档案」，类别名待定",
+      "impact": "归类未定，不影响取数与契约"
+    },
+    {
+      "id": "source-link",
+      "topic": "source 链路",
+      "status": "本机取不到 200，待能从可访问网络复验后定死",
+      "impact": "来源标注的链路写法未最终确定"
+    },
+    {
+      "id": "categorical-table",
+      "topic": "分类变量统计列",
+      "status": "是否单开一张表，等真跑过一遍再定",
+      "impact": "输出列结构可能调整"
+    }
+  ],
+  "propagation": {
+    "order": [
+      "intent.md 与 intent.json",
+      "contract.md 与 contract.json",
+      "blueprint.md 与 blueprint.json",
+      "pipeline.json 与 processors/、samples/（实现后）",
+      "重跑验收",
+      "catalog.json 与 manifest.json"
+    ],
+    "rule": "意图未变的规格改动只改对应文件；意图改判而规格未同步，验收判不通过"
+  }
+}

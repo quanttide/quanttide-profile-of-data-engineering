@@ -1,0 +1,66 @@
+{
+  "name": "mckinsey-marketing-cases-fetch",
+  "recipe": "market-management",
+  "contract": "market-management",
+  "description": "先探国际站与中国站可达性，带浏览器 UA 解析 /insights 列表页，按六类关键词筛营销案例，进详情页补发布日期，产出只含元数据的 JSON 清单。",
+  "steps": [
+    {
+      "name": "可达性探测",
+      "description": "先探国际站 www.mckinsey.com/insights，再探中国站 www.mckinsey.com.cn/insights/，两个都探、哪条能走用哪条；国际站早前记录超时，属环境差异。",
+      "expectation": "拿到列表页 200 或明确的被挡记录",
+      "from": "source_url",
+      "to": "probe",
+      "blocked_evidence": "567 安全验证页或超时记录"
+    },
+    {
+      "name": "反爬头",
+      "description": "必须带浏览器 User-Agent，且给足 Accept / Accept-Language；仍可能回 567 安全验证页（JS 挑战），按「被挡」记而不是「没通过」。",
+      "expectation": "请求被站点接受",
+      "from": "probe",
+      "to": "session",
+      "depends": [
+        "可达性探测"
+      ]
+    },
+    {
+      "name": "定位栏目",
+      "description": "/insights 列表页，WordPress 结构。",
+      "expectation": "拿到列表页 HTML",
+      "from": "session",
+      "to": "list_html",
+      "depends": [
+        "反爬头"
+      ]
+    },
+    {
+      "name": "解析列表",
+      "description": "正文链接形如 <a href=\"https://www.mckinsey.com.cn/<percent-encoded-slug>/\">标题</a>；用标题长度 ≥ 10 字滤掉导航；URL percent-encoded 原样保留不要解码。",
+      "expectation": "拿到正文链接与标题",
+      "from": "list_html",
+      "to": "links",
+      "depends": [
+        "定位栏目"
+      ]
+    },
+    {
+      "name": "主题筛选",
+      "description": "按品牌、营销、消费、增长、客户、体验等关键词过滤标题（2026-12-09 复跑：24 条中命中 7 条营销案例）。",
+      "expectation": "命中条数与产出条数一致",
+      "from": "links",
+      "to": "cases",
+      "depends": [
+        "解析列表"
+      ]
+    },
+    {
+      "name": "详情补元数据",
+      "description": "进详情页取发布日期（class=\"post-date\"，格式 2026/12/03），主题取标题命中的关键词；结构化为 JSON 元数据，不复制正文。",
+      "expectation": "每条含标题、链接、发布日期、主题",
+      "from": "cases",
+      "to": "case_records",
+      "depends": [
+        "主题筛选"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "psid-variable-coverage-fetch",
+  "recipe": "psid-variable-coverage",
+  "contract": "psid-variable-coverage",
+  "description": "先探官网可达性，再取变量清单与逐波次 availability，按波次文件算出逐年覆盖、缺失率与分布统计，整理成变量×年份的可用性与缺失率表。",
+  "steps": [
+    {
+      "name": "可达性探测",
+      "description": "先探 psidonline.isr.umich.edu 与 simba.isr.umich.edu 能否返回；本机直连 403（带浏览器 UA 也一样），被挡单独记，不算能力缺陷。",
+      "expectation": "拿到官网返回或明确的被挡记录",
+      "from": "source_url",
+      "to": "probe",
+      "blocked_evidence": "403 状态码与响应特征"
+    },
+    {
+      "name": "取变量清单",
+      "description": "从官网变量检索与数据文档取变量名、标签、首次与末次出现的波次；取不到的字段留空。",
+      "expectation": "拿到变量名与标签",
+      "from": "probe",
+      "to": "variables",
+      "depends": [
+        "可达性探测"
+      ]
+    },
+    {
+      "name": "逐年覆盖与缺失",
+      "description": "按波次文件核对每个变量每年在不在，算出有效样本数与缺失率；不可用的年份照样留行。",
+      "expectation": "每个变量每年一行，不可用标 false",
+      "from": "variables",
+      "to": "coverage",
+      "depends": [
+        "取变量清单"
+      ]
+    },
+    {
+      "name": "统计成型",
+      "description": "按变量逐年算均值、中位数、最小最大与跨年变化；分类变量不出统计值，整列留空。",
+      "expectation": "变量×年份的可用性与缺失率表可直接交付",
+      "from": "coverage",
+      "to": "availability_table",
+      "depends": [
+        "逐年覆盖与缺失"
+      ]
+    }
+  ]
+}

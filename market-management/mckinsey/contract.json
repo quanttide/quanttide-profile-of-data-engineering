@@ -1,0 +1,90 @@
+{
+  "recipe": {
+    "slug": "market-management",
+    "name": "获取麦肯锡官网的营销案例",
+    "belongsTo": "market-management 营销管理",
+    "status": "wip",
+    "summary": "从麦肯锡官网采集营销案例，沉淀为营销管理的外部对标素材。",
+    "source": "https://www.mckinsey.com.cn/insights/",
+    "sourceLabel": "麦肯锡中国官网",
+    "acceptance": [
+      {
+        "id": "reachable",
+        "standard": "国际站不可达时自动改走中国站并采集成功，不因网络差异失败。",
+        "check": "在只能用中国站的网络里重跑一次采集，列表页返回 200 且解析出条目。",
+        "evidence": "两个站点各一次的请求状态与耗时。"
+      },
+      {
+        "id": "url-intact",
+        "standard": "每条案例的链接与页面上一致，percent-encoded 未被解码或二次编码。",
+        "check": "随机抽 3 条链接，与列表页 HTML 里的 href 逐字比对。",
+        "evidence": "抽样链接的原文与采集结果对照。"
+      },
+      {
+        "id": "coverage",
+        "standard": "营销案例条数与列表页当次命中的条数一致，不多不少。",
+        "check": "重跑关键词筛选，把命中数与产出条数相减，差值为 0。",
+        "evidence": "当次列表页命中数、产出条数与差值。"
+      },
+      {
+        "id": "fields",
+        "standard": "每条记录都有标题、链接、发布日期、主题，缺字段的记录数为 0。",
+        "check": "对产出逐条计数空字段。",
+        "evidence": "缺字段条数与涉及条目的链接。"
+      },
+      {
+        "id": "no-body",
+        "standard": "只留元数据，不落正文；产出里出现正文字段即不通过。",
+        "check": "检查产出 JSON 的字段集合，出现 body/content 一类字段即判不通过。",
+        "evidence": "产出字段清单。"
+      }
+    ],
+    "input": [
+      {
+        "name": "site",
+        "type": "string",
+        "doc": "采集站点域名",
+        "constraint": "必填，限定 www.mckinsey.com.cn"
+      },
+      {
+        "name": "keyword",
+        "type": "string",
+        "doc": "主题筛选关键词",
+        "constraint": "必填，多个词以逗号分隔"
+      }
+    ],
+    "output": [
+      {
+        "name": "title",
+        "type": "string",
+        "doc": "案例标题",
+        "guarantee": "非空，去重后唯一"
+      },
+      {
+        "name": "url",
+        "type": "string",
+        "doc": "原文链接",
+        "guarantee": "percent-encoded 原样保留，不改写、不解码、不二次编码"
+      },
+      {
+        "name": "published_at",
+        "type": "date",
+        "doc": "发布日期",
+        "guarantee": "取详情页发布字段，取不到留空不猜"
+      },
+      {
+        "name": "theme",
+        "type": "enum",
+        "doc": "所属主题（品牌/营销/消费/增长/客户/体验）",
+        "guarantee": "命中关键词才收录，六类之外不收"
+      },
+      {
+        "name": "body_copied",
+        "type": "boolean",
+        "doc": "是否复制了正文",
+        "guarantee": "恒为 false：只存元数据"
+      }
+    ],
+    "contract": "market-management"
+  }
+}

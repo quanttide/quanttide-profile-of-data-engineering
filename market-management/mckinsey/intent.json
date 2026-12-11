@@ -1,0 +1,95 @@
+{
+  "recipe": "market-management",
+  "category": "market-management",
+  "unit": "mckinsey",
+  "intent": "为合作伙伴的营销方法学习与外部对标，交付一份可引用出处的麦肯锡营销案例元数据清单；只存元数据，不复制正文。",
+  "decisions": [
+    {
+      "id": "no-body",
+      "requirement": "只存元数据",
+      "decision": "commit",
+      "scope": "只存标题、链接、发布日期、主题，不复制正文",
+      "reason": "交付的是清单不是文章库；正文有版权，复制进来是负担不是资产",
+      "affects": ["contract.json:output.body_copied", "contract.md:验收标准.no-body"]
+    },
+    {
+      "id": "site-fallback",
+      "requirement": "可达性",
+      "decision": "commit",
+      "scope": "走中国站为主，国际站兜底",
+      "reason": "国际站早前记录超时，属环境差异；中国站能走就用中国站",
+      "affects": ["blueprint.md:取材路径", "contract.json:acceptance.reachable"]
+    },
+    {
+      "id": "waf-567",
+      "requirement": "可达性",
+      "decision": "commit",
+      "scope": "567 安全验证页记「被挡」，不记「没通过」",
+      "reason": "WAF 抽样，2026-12-09 同一环境两次探测一次 200 一次 567；抽样命中是环境事件，不是配方缺陷",
+      "affects": ["blueprint.md:反爬头", "contract.md:验收标准.reachable"]
+    },
+    {
+      "id": "theme-scope",
+      "requirement": "需求项.主题范围",
+      "decision": "narrow",
+      "scope": "品牌、营销、消费、增长、客户、体验六类之外不收",
+      "reason": "关键词筛选是配方的口径，收宽了就不是营销案例清单",
+      "affects": ["contract.json:output.theme", "contract.md:范围"]
+    },
+    {
+      "id": "url-verbatim",
+      "requirement": "链接保真",
+      "decision": "commit",
+      "scope": "percent-encoded 原样保留，不解码、不二次编码",
+      "reason": "解码再编码会改变字节，验收按逐字比对判",
+      "affects": ["contract.json:output.url", "contract.md:验收标准.url-intact"]
+    },
+    {
+      "id": "date-blank",
+      "requirement": "字段完整",
+      "decision": "commit",
+      "scope": "发布日期取不到留空不猜",
+      "reason": "猜出来的日期进不了可引用的清单",
+      "affects": ["contract.json:output.published_at", "contract.md:口径规则"]
+    },
+    {
+      "id": "stable-ids",
+      "requirement": "验收 id",
+      "decision": "commit",
+      "scope": "验收 id 全链路稳定",
+      "reason": "改判定文字可以，改 id 等于换了一条标准，历史结论就对不上",
+      "affects": ["contract.json:acceptance", "contract.md:验收标准"]
+    }
+  ],
+  "open": [
+    {
+      "id": "intl-reachability",
+      "topic": "国际站可达性",
+      "status": "早前记录超时，属环境差异，待可访问网络复验",
+      "impact": "兜底链路的可用性未最终确认"
+    },
+    {
+      "id": "waf-sampling",
+      "topic": "567 抽样命中",
+      "status": "每次采集都可能撞上，按「被挡」记",
+      "impact": "单次采集可能只留被挡记录，需重跑"
+    },
+    {
+      "id": "keyword-hits",
+      "topic": "关键词与条数",
+      "status": "2026-12-09 复跑：列表 24 条中命中 7 条营销案例",
+      "impact": "命中数随官网内容变化，验收按当次命中数判"
+    }
+  ],
+  "propagation": {
+    "order": [
+      "intent.md 与 intent.json",
+      "contract.md 与 contract.json",
+      "blueprint.md 与 blueprint.json",
+      "pipeline.json 与 processors/、samples/（实现后）",
+      "重跑验收",
+      "catalog.json 与 manifest.json"
+    ],
+    "rule": "意图未变的规格改动只改对应文件；意图改判而规格未同步，验收判不通过"
+  }
+}

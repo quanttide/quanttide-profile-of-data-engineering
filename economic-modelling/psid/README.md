@@ -4,4 +4,6 @@
 
 源配方见量潮数据 `qtdata/economic-modelling/psid.md` 与 `psid.json`。
 
-待补：`requirement.md`、`intent.md`、`blueprint.md`、`contract.md` 及对应 `.json`，结构见[仓库 README](../../README.md)。
+需求、意图、规格已按[仓库 README](../../README.md) 的结构分解为 `requirement.md`、`intent.md` / `intent.json`、`blueprint.md` / `blueprint.json`、`contract.md` / `contract.json`。
+
+待补（实现后）：`processors/` 取数脚本、`samples/` 样例、`pipeline.json`、`catalog.json`、`manifest.json`。
