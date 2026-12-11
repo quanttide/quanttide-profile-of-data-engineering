@@ -9,11 +9,11 @@ price-index/
 ├── requirement.md        市场需求与数据要求
 ├── contract.md           数据契约与交付要求
 ├── contract.json         机器可校验的契约
+├── pipeline.json         取数流程声明
 ├── manifest.json         交付包清单与验收判定
 ├── processors/           取数与绘图脚本
 │   ├── fetch_cpi.py
-│   ├── draw_chart.py
-│   └── workflow.json     取数流程声明
+│   └── draw_chart.py
 └── datasets/             数据产出
     ├── cpi-monthly-index.json   本次采集的序列
     └── chart.svg                当期折线图
@@ -41,9 +41,9 @@ price-index/
 
 第二条路径是国家统计局自身。直连接口 `easyquery.htm` 对非白名单来源一律 403（原因见上）。akshare 的 `macro_china_nbs_nation` 与 `macro_china_nbs_region` 走的是目录树加会话的路线，绕开封锁；该路线能否取到分项 CPI 尚需实测，是分项供给的前提。
 
-### 取数流程声明 workflow.json
+### 取数流程声明 pipeline.json
 
-`processors/workflow.json` 是这条配方自己的声明：怎么跑、按什么判。它不是数据，也不进交付包。
+`pipeline.json` 是这条配方自己的声明：怎么跑、按什么判。它不是数据，也不进交付包。
 
 ```json
 {
