@@ -50,7 +50,7 @@
 | `processors/fetch_cpi.py` | 脱离服务复现取数的脚本 | 重跑结果与定稿逐点一致 |
 | `processors/draw_chart.py` | 绘图脚本 | 画法理由写在脚本头部注释 |
 
-交付包（zip）内的成员名固定为 contract.json 与 dataset.json，`manifest.json` 记的是包内成员；档案侧的数据文件按具体名称存为 cpi-monthly-index.json，内容与包内 dataset.json 相同。
+`manifest.json` 记录交付包清单：谁、什么时候、包内文件与校验和、判了什么。
 
 ### 验收标准
 

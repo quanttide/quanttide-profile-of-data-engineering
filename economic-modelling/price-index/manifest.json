@@ -6,11 +6,11 @@
   "files": [
     {
       "name": "contract.json",
-      "bytes": 1146,
-      "sha256": "6bfe65bf5472f0248555034cd24cfc61f61ee4a045f6eadf38180847e4cd4fc7"
+      "bytes": 2776,
+      "sha256": "fc19aa4a5def03feeec9b4706dc6fd95d021043321f94e2ab1da3fc483d3bf6e"
     },
     {
-      "name": "dataset.json",
+      "name": "cpi-monthly-index.json",
       "bytes": 3234,
       "sha256": "14b301bc0ce756c648dd315ffee5adc6dcf4c6102c8d7d2f04ce7deffb98ca18"
     }

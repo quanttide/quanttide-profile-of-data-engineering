@@ -19,8 +19,6 @@ price-index/
     └── chart.svg                当期折线图
 ```
 
-交付包（zip）内的成员名固定为 contract.json 与 dataset.json，档案侧的数据文件按具体名称存为 cpi-monthly-index.json，内容与包内 dataset.json 相同。
-
 ## 背景
 
 取居民消费价格指数的月度序列，做可入库、可引用出处的时间序列。原始发布方是国家统计局，本配方走东方财富数据中心的转载库取数。
