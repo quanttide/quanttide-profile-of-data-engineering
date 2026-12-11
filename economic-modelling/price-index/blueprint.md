@@ -9,15 +9,17 @@ price-index/
 ├── requirement.md        市场需求与数据要求
 ├── contract.md           数据契约与交付要求
 ├── contract.json         机器可校验的契约
+├── verify.json           取数入口与判定参数声明
+├── manifest.json         交付包清单与验收判定
 ├── processors/           取数与绘图脚本
 │   ├── fetch_cpi.py
 │   └── draw_chart.py
 └── datasets/             数据产出
-    ├── dataset.json      本次采集的序列
-    ├── manifest.json     交付包清单与验收判定
-    ├── verify.json       取数入口声明
-    └── chart.svg         当期折线图
+    ├── cpi-monthly-index.json   本次采集的序列
+    └── chart.svg                当期折线图
 ```
+
+交付包（zip）内的成员名固定为 contract.json 与 dataset.json，档案侧的数据文件按具体名称存为 cpi-monthly-index.json，内容与包内 dataset.json 相同。
 
 ## 背景
 
@@ -78,7 +80,7 @@ datacenter-web.eastmoney.com/api/data/v1/get
   数值 ← NATIONAL_BASE（上年同月=100）
   原始值 ← 接口数字字面量，不重算
         ↓
-  dataset.json（12 条序列点）
+  cpi-monthly-index.json（12 条序列点）
         ↓
   manifest.json（五条验收标准的判定与证据）
 ```
@@ -100,7 +102,7 @@ datacenter-web.eastmoney.com/api/data/v1/get
 | `processors/fetch_cpi.py` | 本单元 | 复现：脱离服务单独取一遍，用来核对定稿数据 |
 
 ```bash
-python3 processors/fetch_cpi.py              # 写 datasets/dataset.json
+python3 processors/fetch_cpi.py              # 写 datasets/cpi-monthly-index.json
 python3 processors/fetch_cpi.py --out /tmp/x.json
 ```
 
@@ -130,7 +132,7 @@ python3 processors/fetch_cpi.py --out /tmp/x.json
 
 ## 图表
 
-`datasets/chart.svg` 是按本期 `datasets/dataset.json` 绘的 12 期折线：横轴为统计期别，纵轴为指数值，虚线 100 表示与上年同月持平。
+`datasets/chart.svg` 是按本期 `datasets/cpi-monthly-index.json` 绘的 12 期折线：横轴为统计期别，纵轴为指数值，虚线 100 表示与上年同月持平。
 
 画图脚本 `processors/draw_chart.py`，只用标准库：
 

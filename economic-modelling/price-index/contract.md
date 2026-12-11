@@ -40,15 +40,17 @@
 
 | 交付物 | 内容 | 校验方式 |
 |:--|:--|:--|
-| `datasets/dataset.json` | 定稿序列，含原始字面量与取数时点 | 重跑后逐点比对 |
-| `datasets/manifest.json` | 交付包清单与五条验收标准的判定与证据 | 每条标准有结论与证据 |
-| `datasets/verify.json` | 取数入口、窗口、来源声明 | 与采集参数一致 |
+| `datasets/cpi-monthly-index.json` | 定稿序列，含原始字面量与取数时点 | 重跑后逐点比对 |
+| `manifest.json` | 交付包清单与五条验收标准的判定与证据 | 每条标准有结论与证据 |
+| `verify.json` | 取数入口、窗口、来源声明 | 与采集参数一致 |
 | `datasets/chart.svg` | 当期折线图 | 数据变更后重绘，不单独维护 |
 | `contract.json` | 机器可校验的契约 | 与本文件同源 |
 | `blueprint.md` | 获取方式与口径说明 | 与本文件无冲突 |
 | `requirement.md` | 市场需求与数据要求 | 与本文件无冲突 |
 | `processors/fetch_cpi.py` | 脱离服务复现取数的脚本 | 重跑结果与定稿逐点一致 |
 | `processors/draw_chart.py` | 绘图脚本 | 画法理由写在脚本头部注释 |
+
+交付包（zip）内的成员名固定为 contract.json 与 dataset.json，`manifest.json` 记的是包内成员；档案侧的数据文件按具体名称存为 cpi-monthly-index.json，内容与包内 dataset.json 相同。
 
 ### 验收标准
 
