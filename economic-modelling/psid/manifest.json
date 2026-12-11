@@ -1,0 +1,84 @@
+{
+  "recipe": "psid-variable-coverage",
+  "category": "economic-modelling",
+  "unit": "psid",
+  "scope": "recipe",
+  "scope_note": "配方清单：需求、意图、契约、蓝图、流程声明与处理代码；样例产出由 catalog.json 登记。两份清单合起来是单元的文件全景，清单自身不入清单。",
+  "generated_at": "2026-12-11T10:07:56Z",
+  "inventory_at": "2026-12-11T10:07:56Z",
+  "progress": "0/5",
+  "files": [
+    {
+      "name": "requirement.md",
+      "bytes": 2231,
+      "sha256": "1c6cd520cb28e554c9ad6688a3128750528ce7fe55b40be962b490a20ad2c248"
+    },
+    {
+      "name": "intent.md",
+      "bytes": 2442,
+      "sha256": "1f46b7fce0c42da2caf4902d6485deb42a933a2fc4aa27278dab8a8c363e3ce3"
+    },
+    {
+      "name": "intent.json",
+      "bytes": 3408,
+      "sha256": "d02271af86482373bc2422d4581a9913f74f459f94cf33bf1e0843dce423e9de"
+    },
+    {
+      "name": "contract.md",
+      "bytes": 3411,
+      "sha256": "11ae5cb22b6b2c86695ac2f69b72e37d28554845ed4b54fadcb6e66a75e75f91"
+    },
+    {
+      "name": "contract.json",
+      "bytes": 3894,
+      "sha256": "de88509baa09c3196e81dabf86adccc2ad59a3b9b57cca120e072bd79974e141"
+    },
+    {
+      "name": "blueprint.md",
+      "bytes": 4233,
+      "sha256": "a2ed7c033ddbc750b353721eee0fe1f5fd3a13775e5078ef7787ea62b6c4e133"
+    },
+    {
+      "name": "blueprint.json",
+      "bytes": 1946,
+      "sha256": "3d5605453e293ea8690334e686b6f37fed282ec2d9b39630c60781408d48bcce"
+    },
+    {
+      "name": "pipeline.json",
+      "bytes": 170,
+      "sha256": "728f34e2cabb33fc17b5c3074205a4de2ebdaaff045c5162dd7d540690416c6e"
+    },
+    {
+      "name": "processors/fetch_psid.py",
+      "bytes": 6309,
+      "sha256": "cc6566197f158132872037efc0d6a9a3183159b70554871d033ca0e21bdf093c"
+    }
+  ],
+  "judgments": [
+    {
+      "criterion": "reachable",
+      "passed": false,
+      "evidence": "官网三入口 403（带浏览器 UA）被挡，存档旁路 200——环境事实，非能力缺陷；「官网 200 且解析出变量清单」未达成"
+    },
+    {
+      "criterion": "coverage",
+      "passed": false,
+      "evidence": "未实现：变量清单需活访问导出"
+    },
+    {
+      "criterion": "availability",
+      "passed": false,
+      "evidence": "未实现：逐年 availability 需检索结果或 codebook"
+    },
+    {
+      "criterion": "values-numeric",
+      "passed": false,
+      "evidence": "未实现：需数据本体（Family file 9,152×3,812）；缺失码规则（8/9/0）已备"
+    },
+    {
+      "criterion": "provenance",
+      "passed": false,
+      "evidence": "未实现：逐行来源串随变量表交付"
+    }
+  ]
+}

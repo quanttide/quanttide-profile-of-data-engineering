@@ -1,0 +1,31 @@
+{
+  "recipe": "psid-variable-coverage",
+  "category": "economic-modelling",
+  "unit": "psid",
+  "scope": "outputs",
+  "scope_note": "样例登记：档案里真实存在的产出样例；完整交付在平台交付包，档案只留样例；配方部分的清单见 manifest.json。本轮为探测样例，变量表样例待活访问交付后补。",
+  "cataloged_at": "2026-12-11T10:07:56Z",
+  "source": "PSID 官网（本机被挡时改走 Wayback 存档）",
+  "keywords": [
+    "PSID",
+    "variable-search"
+  ],
+  "samples": [
+    {
+      "name": "reachability-probe.json",
+      "path": "samples/reachability-probe.json",
+      "bytes": 1913,
+      "sha256": "e7956facffca80dd70a576aac30ad7d5c99f16c0b37c7319b538df1bd21ffe8c",
+      "recipe": "psid-variable-coverage",
+      "collected_at": "2026-12-11T10:07:56Z",
+      "kind": "probe",
+      "fields": [
+        "probes",
+        "archives",
+        "parsed",
+        "summary"
+      ],
+      "note": "三路探测实况：官网三入口 403 被挡，存档两份 200；检索页枚举未解析出"
+    }
+  ]
+}

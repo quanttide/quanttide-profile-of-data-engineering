@@ -1,0 +1,64 @@
+{
+  "recipe": "psid-variable-coverage",
+  "step": "reachability-probe",
+  "checked_at": "2026-12-11T10:04:34Z",
+  "probes": [
+    {
+      "name": "psidonline-home",
+      "url": "https://psidonline.isr.umich.edu/",
+      "status": 403,
+      "elapsed_ms": null,
+      "verdict": "blocked",
+      "detail": "Forbidden"
+    },
+    {
+      "name": "simba-home",
+      "url": "https://simba.isr.umich.edu/",
+      "status": 403,
+      "elapsed_ms": null,
+      "verdict": "blocked",
+      "detail": "Forbidden"
+    },
+    {
+      "name": "varsearch",
+      "url": "https://simba.isr.umich.edu/DC/s.aspx",
+      "status": 403,
+      "elapsed_ms": null,
+      "verdict": "blocked",
+      "detail": "Forbidden"
+    }
+  ],
+  "archives": [
+    {
+      "name": "userguide",
+      "source_url": "https://psidonline.isr.umich.edu/data/Documentation/UserGuide2023.pdf",
+      "snapshot_url": "http://web.archive.org/web/20260727054939id_/https://psidonline.isr.umich.edu/data/Documentation/UserGuide2023.pdf",
+      "timestamp": "20260727054939",
+      "status": 200,
+      "bytes": 1055566,
+      "sha256": "ebccdb30845693123a5ae01d29cff351344b9f5c35038dbd7df3982573942853",
+      "verdict": "reachable"
+    },
+    {
+      "name": "varsearch-form",
+      "source_url": "https://simba.isr.umich.edu/DC/s.aspx",
+      "snapshot_url": "http://web.archive.org/web/20260816082410id_/https://simba.isr.umich.edu/DC/s.aspx",
+      "timestamp": "20260816082410",
+      "status": 200,
+      "bytes": 17834,
+      "sha256": "0970d98f82134fc7014e7bafa35caf08746077d8a88074d159671016e5195121",
+      "verdict": "reachable"
+    }
+  ],
+  "parsed": {
+    "file_types": [],
+    "file_type_count": 0,
+    "years": [],
+    "year_count": 0
+  },
+  "summary": {
+    "official": "blocked",
+    "archive": "reachable",
+    "note": "官网直连被挡是环境事实，不是配方能力缺陷；存档旁路可用时按存档口径取材。"
+  }
+}

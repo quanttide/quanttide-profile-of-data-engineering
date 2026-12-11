@@ -6,9 +6,14 @@
   "scope_note": "配方清单：意图、契约、蓝图、流程声明与处理代码；样例产出由 catalog.json 登记。两份清单合起来是单元的文件全景，清单自身不入清单。",
   "bundle": "cpi-monthly-index-20261209T114628Z",
   "generated_at": "2026-12-09T11:46:28Z",
-  "inventory_at": "2026-12-11T04:00:57Z",
+  "inventory_at": "2026-12-11T10:08:20Z",
   "progress": "5/5",
   "files": [
+    {
+      "name": "requirement.md",
+      "bytes": 6212,
+      "sha256": "f317f557127bbfac33c787f9efe6448b8934eae38b2bba725e945023b106a0a3"
+    },
     {
       "name": "intent.md",
       "bytes": 2842,

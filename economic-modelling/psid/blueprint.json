@@ -6,7 +6,7 @@
   "steps": [
     {
       "name": "可达性探测",
-      "description": "先探 psidonline.isr.umich.edu 与 simba.isr.umich.edu 能否返回；本机直连 403（带浏览器 UA 也一样），被挡单独记，不算能力缺陷。",
+      "description": "三路探测：官网三入口（psidonline 首页、simba 首页、DC/s.aspx，403 记被挡）；Wayback 存档可用性（UserGuide 与检索页）；存档通了就拉内容解析出文件类型与年份轴。被挡与失败分开记，不算能力缺陷。",
       "expectation": "拿到官网返回或明确的被挡记录",
       "from": "source_url",
       "to": "probe",

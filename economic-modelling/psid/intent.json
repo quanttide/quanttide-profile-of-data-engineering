@@ -63,8 +63,8 @@
     {
       "id": "source-link",
       "topic": "source 链路",
-      "status": "本机取不到 200，待能从可访问网络复验后定死",
-      "impact": "来源标注的链路写法未最终确定"
+      "status": "官网三入口 403；Wayback 存档旁路已通（UserGuide 与检索页均为 200）",
+      "impact": "变量清单与统计仍需活访问，来源链路以存档口径先记"
     },
     {
       "id": "categorical-table",

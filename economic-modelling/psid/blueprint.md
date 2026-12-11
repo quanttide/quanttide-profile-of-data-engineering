@@ -11,11 +11,13 @@ psid/
 ├── blueprint.json        机器可读的取数步骤
 ├── contract.md           数据契约与交付要求
 ├── contract.json         机器可校验的契约
-├── pipeline.json         取数流程声明（实现后补）
-├── catalog.json          样例登记（实现后补）
-├── manifest.json         配方清单与验收判定（实现后补）
-├── processors/           取数脚本（实现后补）
-└── samples/              样例产出（实现后补）
+├── pipeline.json         取数流程声明：三路探测入口
+├── catalog.json          样例登记：探测样例
+├── manifest.json         配方清单与验收判定
+├── processors/
+│   └── fetch_psid.py     三路可达性探测（官网 / 存档 / 解析）
+└── samples/
+    └── reachability-probe.json   探测实况
 ```
 
 ## 取材路径
@@ -23,16 +25,25 @@ psid/
 | 项 | 取值 |
 |:--|:--|
 | 数据源 | PSID 官网的变量检索与数据文档（`psidonline.isr.umich.edu`）、波次文件（`simba.isr.umich.edu`） |
-| 可达性 | 本机直连两站均返回 403（带浏览器 UA 也一样），须走能访问官网的环境 |
+| 存档旁路 | Wayback Machine 存档的 UserGuide2023.pdf 与 Variable Search 表单页 |
+| 可达性 | 本机直连三入口均 403（带浏览器 UA 也一样）；存档两份均 200 |
 | 输出载体 | 结构化 JSON：变量 × 年份的可用性与统计表 |
 
-被挡住要如实记「被挡」，与「失败」分开：403 是网络环境问题，不是配方能力缺陷。
+被挡住要如实记「被挡」，与「失败」分开：403 是网络环境问题，不是配方能力缺陷。探测走三路：官网直连、存档可用性、存档内容解析，实况样例见 `samples/reachability-probe.json`。
+
+## 数据格式（已从存档确认）
+
+- 文件与记录数：Family file 9,152 条 × 3,812 个变量（`ER82001`–`ER85813`）；Childbirth/Adoption 148,739 条，一事件一记录；Marriage History 65,224 条，一婚姻一记录。
+- 变量命名：前缀 + 5 位数字，与问卷题号并排出现（生意股权 W11A → `ER83903`）。
+- 缺失码：结尾 8（98、998）= don't know，结尾 9（99、999）= 拒答或其他缺失，0 = 不适用；值不在 codebook 里又不是 0/8/9 一律当缺失——`missing_rate` 按此算。
+- 检索轴：Variable Search 表单 = 搜索词 + all/any + 12 种文件类型 + 1968–2024 共 48 个年份复选框。
+- 来源：UserGuide2023.pdf 与 Variable Search 表单页的 Wayback 存档快照。
 
 ## 数据流
 
 ```
-psidonline.isr.umich.edu / simba.isr.umich.edu
-        ↓  可达性探测（403 记被挡）
+psidonline.isr.umich.edu / simba.isr.umich.edu + Wayback 存档
+        ↓  三路可达性探测（403 记被挡，存档通则取存档）
   变量检索页与数据文档
         ↓  取变量清单
   变量名、标签、首次与末次出现的波次
@@ -44,7 +55,7 @@ psidonline.isr.umich.edu / simba.isr.umich.edu
 
 ## 步骤
 
-1. **可达性探测**：先探官网能否返回；本机直连 403（带浏览器 UA 也一样），判定时把被挡单独记，不算能力缺陷。
+1. **可达性探测（三路）**：先探官网三入口（`psidonline` 首页、`simba` 首页、`DC/s.aspx`），403 记被挡；再查 Wayback 存档可用性，通了就拉 UserGuide 与检索页。被挡与失败分开记，不算能力缺陷。
 2. **取变量清单**：从官网变量检索与数据文档取变量名、标签、首次与末次出现的波次；取不到的字段留空。
 3. **逐年覆盖与缺失**：按波次文件核对每个变量每年在不在，算出有效样本数与缺失率；不可用的年份照样留行。
 4. **统计成型**：按变量逐年算均值、中位数、最小最大与跨年变化；分类变量不出统计值，整列留空。

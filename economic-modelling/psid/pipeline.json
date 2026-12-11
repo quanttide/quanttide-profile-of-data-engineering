@@ -1,0 +1,9 @@
+{
+  "collect": [
+    "python3",
+    "processors/fetch_psid.py",
+    "--stdout"
+  ],
+  "window": 48,
+  "source": "PSID 官网（本机被挡时改走 Wayback 存档）"
+}
