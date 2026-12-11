@@ -12,8 +12,8 @@ price-index/
 ├── contract.md           数据契约与交付要求
 ├── contract.json         机器可校验的契约
 ├── pipeline.json         取数流程声明
-├── catalog.json          数据目录：登记本单元的全部数据产出
-├── manifest.json         配方全部文件清单与验收判定
+├── catalog.json          产出登记：数据文件及其期次、口径、来源与校验和
+├── manifest.json         配方清单：意图、契约、蓝图、流程声明、代码及验收判定
 ├── processors/           取数与绘图脚本
 │   ├── fetch_cpi.py
 │   └── draw_chart.py

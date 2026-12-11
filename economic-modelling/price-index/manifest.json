@@ -1,43 +1,18 @@
 {
-  "bundle": "cpi-monthly-index-20261209T114628Z",
   "recipe": "cpi-monthly-index",
+  "category": "economic-modelling",
+  "unit": "price-index",
+  "scope": "recipe",
+  "scope_note": "配方清单：意图、契约、蓝图、流程声明与处理代码；数据产出由 catalog.json 登记。两份清单合起来是单元的文件全景，清单自身不入清单。",
+  "bundle": "cpi-monthly-index-20261209T114628Z",
   "generated_at": "2026-12-09T11:46:28Z",
+  "inventory_at": "2026-12-11T03:46:29Z",
   "progress": "5/5",
   "files": [
     {
-      "name": "blueprint.json",
-      "bytes": 1620,
-      "sha256": "7f79b5f134d89f043d0bd73e90b09868d29a7f148cf4ef42d993590205234832"
-    },
-    {
-      "name": "blueprint.md",
-      "bytes": 8850,
-      "sha256": "77a9b5f9c3d48312791970405cf44704b8b079670230fd77d54b185a1bcb39d0"
-    },
-    {
-      "name": "catalog.json",
-      "bytes": 1070,
-      "sha256": "44c8e02d97b4827345d6ee0762b47f5449c7eb1f3bc8249412f0358c0f2f3bbd"
-    },
-    {
-      "name": "contract.json",
-      "bytes": 2776,
-      "sha256": "fc19aa4a5def03feeec9b4706dc6fd95d021043321f94e2ab1da3fc483d3bf6e"
-    },
-    {
-      "name": "contract.md",
-      "bytes": 5561,
-      "sha256": "c641307026876f83d80bc84960412f7f9b348de2a5fd8789e962a2e206231043"
-    },
-    {
-      "name": "datasets/chart.svg",
-      "bytes": 7882,
-      "sha256": "89c630be286451657552a2bb05d1a76206bf0b2b3ace07f04de1dfbb44d27b5c"
-    },
-    {
-      "name": "datasets/cpi-monthly-index.json",
-      "bytes": 3234,
-      "sha256": "14b301bc0ce756c648dd315ffee5adc6dcf4c6102c8d7d2f04ce7deffb98ca18"
+      "name": "intent.md",
+      "bytes": 2842,
+      "sha256": "6c1ea9eee05b54617ec584e14b35345393928d406cd113cd607ea5fdd4c31cae"
     },
     {
       "name": "intent.json",
@@ -45,9 +20,24 @@
       "sha256": "459b7ae39375ec00c7c141be5bf409a13b48034f0259170bb19675753c6f9b2e"
     },
     {
-      "name": "intent.md",
-      "bytes": 2842,
-      "sha256": "6c1ea9eee05b54617ec584e14b35345393928d406cd113cd607ea5fdd4c31cae"
+      "name": "contract.md",
+      "bytes": 5561,
+      "sha256": "c641307026876f83d80bc84960412f7f9b348de2a5fd8789e962a2e206231043"
+    },
+    {
+      "name": "contract.json",
+      "bytes": 2776,
+      "sha256": "fc19aa4a5def03feeec9b4706dc6fd95d021043321f94e2ab1da3fc483d3bf6e"
+    },
+    {
+      "name": "blueprint.md",
+      "bytes": 8850,
+      "sha256": "77a9b5f9c3d48312791970405cf44704b8b079670230fd77d54b185a1bcb39d0"
+    },
+    {
+      "name": "blueprint.json",
+      "bytes": 1620,
+      "sha256": "7f79b5f134d89f043d0bd73e90b09868d29a7f148cf4ef42d993590205234832"
     },
     {
       "name": "pipeline.json",
@@ -55,19 +45,14 @@
       "sha256": "8ad8c361d2d7c05fa184d6cd3a90097d6b7535ffd13bcb07231e0c07b3a7fc5a"
     },
     {
-      "name": "processors/draw_chart.py",
-      "bytes": 4950,
-      "sha256": "76516e02668c12f4ad13d963079f884ca5f1ad24722b90b3247c5a49f98b8c8a"
-    },
-    {
       "name": "processors/fetch_cpi.py",
       "bytes": 4584,
       "sha256": "8f556793a2db570b3e84c7c0221dc6011bed2bd52908a70bb3365f8c37556fb8"
     },
     {
-      "name": "requirement.md",
-      "bytes": 6212,
-      "sha256": "f317f557127bbfac33c787f9efe6448b8934eae38b2bba725e945023b106a0a3"
+      "name": "processors/draw_chart.py",
+      "bytes": 4950,
+      "sha256": "76516e02668c12f4ad13d963079f884ca5f1ad24722b90b3247c5a49f98b8c8a"
     }
   ],
   "judgments": [
@@ -96,6 +81,5 @@
       "passed": true,
       "evidence": "来源标注与声明的「国家统计局（东方财富数据中心转载）」一致 12/12；不一致 0 个，其中漏写转载链路 0 个"
     }
-  ],
-  "inventory_at": "2026-12-11T03:41:18Z"
+  ]
 }

@@ -2,6 +2,8 @@
   "recipe": "cpi-monthly-index",
   "category": "economic-modelling",
   "unit": "price-index",
+  "scope": "outputs",
+  "scope_note": "产出登记：数据文件及其期次、口径、来源与校验和，以及配方与产出之间的绑定关系。配方部分的清单见 manifest.json。",
   "cataloged_at": "2026-12-11T03:36:20Z",
   "source": "国家统计局（东方财富数据中心转载）",
   "keywords": [

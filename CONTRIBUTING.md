@@ -17,7 +17,7 @@
 4. 再写 `contract.md` 与 `contract.json`：输入、输出字段与承诺、口径规则、交付物清单、验收标准。两者同源，改一处要同步另一处。
 5. 写 `pipeline.json`：入口命令、判定窗口、来源串。工具只按声明执行，不猜配方意图。
 6. 脚本放 `processors/`，数据放 `datasets/`，数据文件名用具体数据名（不叫 dataset.json）。
-7. 写 `catalog.json` 登记数据产出，写 `manifest.json` 记全单元文件的校验和与验收判定。
+7. 写 `catalog.json` 登记数据产出，写 `manifest.json` 记配方侧文件与验收判定。
 
 ## 改配方单元
 
@@ -25,8 +25,8 @@
 - 改意图：只改取舍与理由，未决事项与传导规则跟着更新；取舍变了规格必须跟着变，否则验收判不通过。
 - 改取数逻辑：同步改 `processors/` 里的脚本、`blueprint.md` 的口径说明、`pipeline.json` 的入口声明，改完重跑并更新 `datasets/` 里的产出。
 - 改口径：同步改 `contract.md`、`contract.json`、`blueprint.md` 三处，重跑验收，更新 `manifest.json` 的判定结论。
-- 改数据结构或文件名：`catalog.json` 与 `manifest.json` 一并更新，两个文件都记校验和，改了数据就必须重算。
-- 加文件：加进 `manifest.json` 的清单。
+- 改数据结构或文件名：数据侧改 `catalog.json`，配方侧改 `manifest.json`，两份都记校验和，改了内容必须重算。
+- 加文件：配方侧文件（意图、契约、蓝图、流程声明、代码）加进 `manifest.json`；数据文件加进 `catalog.json` 的产出登记。
 
 ## 验收要求
 
