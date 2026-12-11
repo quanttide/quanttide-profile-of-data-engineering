@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""按同目录的 dataset.json 绘 CPI 月度折线，输出 chart.svg。
+"""按单元的 datasets/dataset.json 绘 CPI 月度折线，输出 datasets/chart.svg。
 
 只用标准库，不装任何绘图包：本机没有 matplotlib，为一张图引依赖不值。
 数据变了重跑即可，图不单独维护。
 
-    python3 draw_chart.py
+    python3 processors/draw_chart.py
 
 几个刻意的画法：
 - 纵轴不从 0 起。指数只在 100.2–101.3 之间波动，从 0 起会压成一条顶端的平线，
@@ -17,6 +17,8 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DATA = ROOT / "datasets"
 FONT = "'Noto Serif CJK SC','Noto Sans CJK SC',serif"
 W, H = 1040, 620
 L, R, T, B = 78, 34, 112, 108
@@ -24,7 +26,7 @@ BASELINE = 100.0
 
 
 def load():
-    data = json.loads((HERE / "dataset.json").read_text(encoding="utf-8"))
+    data = json.loads((DATA / "dataset.json").read_text(encoding="utf-8"))
     points = data["series"]
     return data, points
 
@@ -111,7 +113,7 @@ def main():
     data, points = load()
     if not points:
         raise SystemExit("dataset.json 里没有序列点，不画空图")
-    out = HERE / "chart.svg"
+    out = DATA / "chart.svg"
     out.write_text(draw(data, points), encoding="utf-8")
     print(f"已写 {out.name}：{len(points)} 期，{points[0]['value']:g}–{max(p['value'] for p in points):g}")
 

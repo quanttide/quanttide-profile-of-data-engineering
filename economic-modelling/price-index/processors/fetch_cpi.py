@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""取 CPI 月度序列，写同目录的 dataset.json。
+"""取 CPI 月度序列，写单元的 datasets/dataset.json。
 
 只用标准库：
 
-    python3 fetch_cpi.py            # 写 dataset.json
-    python3 fetch_cpi.py --out /tmp/x.json
+    python3 processors/fetch_cpi.py            # 写 datasets/dataset.json
+    python3 processors/fetch_cpi.py --out /tmp/x.json
 
 与 provider 里那条采集器同一套取数与解析口径，区别只在这里是独立脚本、不依赖服务：
 接口参数、期别取法、原始值保留字面量、来源标注都必须一致，否则两边数据对不上。
@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DEFAULT_OUT = ROOT / "datasets" / "dataset.json"
 API = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 REPORT = "RPT_ECONOMY_CPI"
 SOURCE = "国家统计局（东方财富数据中心转载）"
@@ -93,7 +95,7 @@ def parse(payload):
 
 def main():
     ap = argparse.ArgumentParser(description="取 CPI 月度序列写 dataset.json")
-    ap.add_argument("--out", default=str(HERE / "dataset.json"), help="输出路径，默认同目录 dataset.json")
+    ap.add_argument("--out", default=str(DEFAULT_OUT), help="输出路径，默认单元的 datasets/dataset.json")
     ap.add_argument("--stdout", action="store_true", help="打到标准输出，不写文件（数据云按此约定调用）")
     args = ap.parse_args()
 
