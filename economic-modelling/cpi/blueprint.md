@@ -3,7 +3,7 @@
 ## 目录结构
 
 ```
-price-index/
+cpi/
 ├── requirement.md        市场需求与数据要求
 ├── intent.md             意图：取舍与理由、未决与待验证、变更传导
 ├── intent.json           机器可读的意图决定
@@ -12,14 +12,14 @@ price-index/
 ├── contract.md           数据契约与交付要求
 ├── contract.json         机器可校验的契约
 ├── pipeline.json         取数流程声明
-├── catalog.json          产出登记：数据文件及其期次、口径、来源与校验和
+├── catalog.json          样例登记：样例文件及其期次、口径、来源与校验和
 ├── manifest.json         配方清单：意图、契约、蓝图、流程声明、代码及验收判定
 ├── processors/           取数与绘图脚本
 │   ├── fetch_cpi.py
 │   └── draw_chart.py
-└── datasets/             数据产出
-    ├── cpi-monthly-index.json   本次采集的序列
-    └── chart.svg                当期折线图
+└── samples/             样例产出（完整交付在平台交付包，档案只留样例）
+    ├── cpi-monthly-index.json   本次采集的样例序列
+    └── chart.svg                当期样例折线图
 ```
 
 ## 背景
@@ -121,7 +121,7 @@ datacenter-web.eastmoney.com/api/data/v1/get
 | `processors/fetch_cpi.py` | 本单元 | 复现：脱离服务单独取一遍，用来核对定稿数据 |
 
 ```bash
-python3 processors/fetch_cpi.py              # 写 datasets/cpi-monthly-index.json
+python3 processors/fetch_cpi.py              # 写 samples/cpi-monthly-index.json
 python3 processors/fetch_cpi.py --out /tmp/x.json
 ```
 
@@ -151,7 +151,7 @@ python3 processors/fetch_cpi.py --out /tmp/x.json
 
 ## 图表
 
-`datasets/chart.svg` 是按本期 `datasets/cpi-monthly-index.json` 绘的 12 期折线：横轴为统计期别，纵轴为指数值，虚线 100 表示与上年同月持平。
+`samples/chart.svg` 是按本期 `samples/cpi-monthly-index.json` 绘的 12 期折线：横轴为统计期别，纵轴为指数值，虚线 100 表示与上年同月持平。
 
 画图脚本 `processors/draw_chart.py`，只用标准库：
 
@@ -163,7 +163,7 @@ python3 processors/draw_chart.py
 
 ## 验收
 
-五条标准由契约给（`contract.md` 与 `contract.json`），每条的判定与证据落在 `datasets/manifest.json`。2026-12-09 本轮实测：
+五条标准由契约给（`contract.md` 与 `contract.json`），每条的判定与证据落在 `samples/manifest.json`。2026-12-09 本轮实测：
 
 | 标准 | 结论 | 证据 |
 |---|---|---|

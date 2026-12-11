@@ -1,12 +1,12 @@
 {
   "recipe": "cpi-monthly-index",
   "category": "economic-modelling",
-  "unit": "price-index",
+  "unit": "cpi",
   "scope": "recipe",
-  "scope_note": "配方清单：意图、契约、蓝图、流程声明与处理代码；数据产出由 catalog.json 登记。两份清单合起来是单元的文件全景，清单自身不入清单。",
+  "scope_note": "配方清单：意图、契约、蓝图、流程声明与处理代码；样例产出由 catalog.json 登记。两份清单合起来是单元的文件全景，清单自身不入清单。",
   "bundle": "cpi-monthly-index-20261209T114628Z",
   "generated_at": "2026-12-09T11:46:28Z",
-  "inventory_at": "2026-12-11T03:46:29Z",
+  "inventory_at": "2026-12-11T04:00:57Z",
   "progress": "5/5",
   "files": [
     {
@@ -16,13 +16,13 @@
     },
     {
       "name": "intent.json",
-      "bytes": 3700,
-      "sha256": "459b7ae39375ec00c7c141be5bf409a13b48034f0259170bb19675753c6f9b2e"
+      "bytes": 3691,
+      "sha256": "d24abf7c849bc53cbe430af30ed89b93c3efa772ebf4f2d283ef516437f448fd"
     },
     {
       "name": "contract.md",
-      "bytes": 5561,
-      "sha256": "c641307026876f83d80bc84960412f7f9b348de2a5fd8789e962a2e206231043"
+      "bytes": 5547,
+      "sha256": "74baa5657116813f2960dd54a0111be3c1ca8dd9b07d0862baa3c6d9db1eda2f"
     },
     {
       "name": "contract.json",
@@ -31,8 +31,8 @@
     },
     {
       "name": "blueprint.md",
-      "bytes": 8850,
-      "sha256": "77a9b5f9c3d48312791970405cf44704b8b079670230fd77d54b185a1bcb39d0"
+      "bytes": 8963,
+      "sha256": "5f9fc4208a9efffd3ed454eff7bcb2d219d267656e1a3513216d8c88305fa940"
     },
     {
       "name": "blueprint.json",
@@ -46,13 +46,13 @@
     },
     {
       "name": "processors/fetch_cpi.py",
-      "bytes": 4584,
-      "sha256": "8f556793a2db570b3e84c7c0221dc6011bed2bd52908a70bb3365f8c37556fb8"
+      "bytes": 4580,
+      "sha256": "a62a6d1208f310d80037cfa6ed8654944dbf03a18e9484d391a9f5727293f311"
     },
     {
       "name": "processors/draw_chart.py",
-      "bytes": 4950,
-      "sha256": "76516e02668c12f4ad13d963079f884ca5f1ad24722b90b3247c5a49f98b8c8a"
+      "bytes": 4956,
+      "sha256": "9d6c8c8179fc7a73aace66da97269663dbda41958a30832b3d0109f5492609a0"
     }
   ],
   "judgments": [

@@ -1,18 +1,18 @@
 {
   "recipe": "cpi-monthly-index",
   "category": "economic-modelling",
-  "unit": "price-index",
+  "unit": "cpi",
   "scope": "outputs",
-  "scope_note": "产出登记：数据文件及其期次、口径、来源与校验和，以及配方与产出之间的绑定关系。配方部分的清单见 manifest.json。",
+  "scope_note": "样例登记：样例文件及其期次、口径、来源与校验和，以及配方与产出的绑定关系。完整交付在平台交付包，档案只留样例；配方部分的清单见 manifest.json。",
   "cataloged_at": "2026-12-11T03:36:20Z",
   "source": "国家统计局（东方财富数据中心转载）",
   "keywords": [
     "RPT_ECONOMY_CPI"
   ],
-  "datasets": [
+  "samples": [
     {
       "name": "cpi-monthly-index.json",
-      "path": "datasets/cpi-monthly-index.json",
+      "path": "samples/cpi-monthly-index.json",
       "bytes": 3234,
       "sha256": "14b301bc0ce756c648dd315ffee5adc6dcf4c6102c8d7d2f04ce7deffb98ca18",
       "recipe": "cpi-monthly-index",
@@ -31,7 +31,7 @@
         "source",
         "raw"
       ],
-      "chart": "datasets/chart.svg",
+      "chart": "samples/chart.svg",
       "chart_sha256": "89c630be286451657552a2bb05d1a76206bf0b2b3ace07f04de1dfbb44d27b5c"
     }
   ]

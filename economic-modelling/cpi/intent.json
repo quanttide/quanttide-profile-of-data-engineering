@@ -1,7 +1,7 @@
 {
   "recipe": "cpi-monthly-index",
   "category": "economic-modelling",
-  "unit": "price-index",
+  "unit": "cpi",
   "intent": "为折算历史金额与跨期比较生活成本两类用途，先交付一条口径写死、可复现、可被引用的全国月度 CPI 序列；覆盖面先窄后宽。",
   "decisions": [
     {
@@ -34,7 +34,7 @@
       "decision": "partial",
       "scope": "保留发布时间与取数时点，不做历史快照",
       "reason": "发布当时的值是即时预报类用途的要求，本版不做",
-      "affects": ["contract.md:定稿与基准", "catalog.json:datasets[].collected_at"]
+      "affects": ["contract.md:定稿与基准", "catalog.json:samples[].collected_at"]
     },
     {
       "id": "citable-and-reproducible",
