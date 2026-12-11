@@ -1,0 +1,93 @@
+{
+  "recipe": "cpi-monthly-index",
+  "category": "economic-modelling",
+  "unit": "price-index",
+  "intent": "为折算历史金额与跨期比较生活成本两类用途，先交付一条口径写死、可复现、可被引用的全国月度 CPI 序列；覆盖面先窄后宽。",
+  "decisions": [
+    {
+      "id": "history-depth",
+      "requirement": "历史深度",
+      "decision": "defer",
+      "scope": "本版只做 12 期，227 期是可扩展空间，不是本版承诺",
+      "reason": "先把口径与可复现性做对；折算类用途要十几年历史，属下一版",
+      "affects": ["contract.json:input.window", "contract.md:验收标准.series-window", "pipeline.json:window"]
+    },
+    {
+      "id": "caliber-dimensions",
+      "requirement": "口径维度",
+      "decision": "narrow",
+      "scope": "只取全国当月一列",
+      "reason": "一列能先把口径写死与可复现验证过；13 列同时上会把契约与验收摊薄",
+      "affects": ["blueprint.md:字段映射", "blueprint.json:steps.解析序列", "pipeline.json:collect"]
+    },
+    {
+      "id": "sub-indices",
+      "requirement": "分项粒度",
+      "decision": "unverified",
+      "scope": "待验证，本版不承诺食品、居住、核心三类分项",
+      "reason": "统计局直连接口被 WAF 拦，替代路线未实测",
+      "affects": ["blueprint.md:获取方式.取材路径", "requirement.md:需求项"]
+    },
+    {
+      "id": "point-in-time",
+      "requirement": "时点可用性",
+      "decision": "partial",
+      "scope": "保留发布时间与取数时点，不做历史快照",
+      "reason": "发布当时的值是即时预报类用途的要求，本版不做",
+      "affects": ["contract.md:定稿与基准", "catalog.json:datasets[].collected_at"]
+    },
+    {
+      "id": "citable-and-reproducible",
+      "requirement": "可引用与可复现",
+      "decision": "commit",
+      "scope": "本版核心承诺",
+      "reason": "合同与研究引用的是某期某口径的一个定稿值，必须能被第三方重跑取到同值",
+      "affects": ["contract.md:定稿与基准", "contract.md:重跑一致性", "manifest.json:judgments"]
+    },
+    {
+      "id": "caliber-fidelity",
+      "requirement": "口径保真",
+      "decision": "commit",
+      "scope": "本版核心承诺",
+      "reason": "数值原样入库、缺测留空、来源写全转载链路，二手源不写成一手源",
+      "affects": ["contract.md:口径规则", "contract.md:约束", "blueprint.md:保真规则"]
+    }
+  ],
+  "open": [
+    {
+      "id": "sub-index-route",
+      "topic": "分项 CPI 取数路线",
+      "status": "未实测",
+      "impact": "分项目标暂不能承诺"
+    },
+    {
+      "id": "window-cap",
+      "topic": "取数窗口上限",
+      "status": "沿用工具约束，非本配方推导",
+      "impact": "做全历史要改输入约束与验收标准"
+    },
+    {
+      "id": "revision-gap",
+      "topic": "转载与正式发布的修订差异",
+      "status": "已知存在，定稿标取数时点",
+      "impact": "引用定稿值要带上时点"
+    },
+    {
+      "id": "window-threshold",
+      "topic": "序列窗口验收阈值",
+      "status": "本版范围给的阈值，不是市场要求",
+      "impact": "范围一变，验收标准要跟着改"
+    }
+  ],
+  "propagation": {
+    "order": [
+      "intent.md 与 intent.json",
+      "contract.md 与 contract.json",
+      "blueprint.md 与 blueprint.json",
+      "pipeline.json",
+      "重跑验收",
+      "catalog.json 与 manifest.json"
+    ],
+    "rule": "意图未变的规格改动只改对应文件；意图改判而规格未同步，验收判不通过"
+  }
+}

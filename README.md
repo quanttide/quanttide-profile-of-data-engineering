@@ -15,7 +15,9 @@ quanttide-profile-of-data-engineering/
     └── price-index/             ← 配方单元
 ```
 
-一个配方单元就是一条完整的配方：怎么取数（blueprint）、为什么需要（requirement）、交付什么与怎么验收（contract）、怎么跑（pipeline）、产出了什么（catalog、datasets），以及全部文件的校验记录（manifest）。
+一个配方单元就是一条完整的配方：为什么要做（requirement）、这一版怎么取舍（intent）、怎么取数（blueprint）、交付什么与怎么验收（contract）、怎么跑（pipeline）、产出了什么（catalog、datasets），以及全部文件的校验记录（manifest）。
+
+单元内的文档顺序是需求 → 意图 → 规格 → 实现：需求说市场要什么，意图说这版保什么、暂不做什么、什么还没验证，规格（契约与蓝图）说这次交付什么、怎么取数。需求到规格之间那次取舍就是意图层装的东西，它缺了，需求一改就不知道规格该改哪几处，也分不清欠账与有意不做。
 
 ## 配方单元内结构
 
@@ -23,9 +25,11 @@ quanttide-profile-of-data-engineering/
 
 | 文件或目录 | 内容 |
 |:--|:--|
+| `requirement.md` | 市场需求：这个数据在市场上被怎么用，由此推出来的数据要求 |
+| `intent.md` | 意图：这一版对需求的取舍与理由、未决与待验证、需求变更时的传导规则 |
+| `intent.json` | 机器可读的意图决定 |
 | `blueprint.md` | 获取方式：取材路径、端点与参数、字段映射、可得范围、保真规则 |
 | `blueprint.json` | 机器可读的取数步骤 |
-| `requirement.md` | 市场需求：这个数据在市场上被怎么用，由此推出来的数据要求 |
 | `contract.md` | 数据契约与交付要求：输入、输出、口径规则、交付物清单、验收标准 |
 | `contract.json` | 机器可校验的契约，与 `contract.md` 同源 |
 | `pipeline.json` | 取数流程声明：入口命令、判定窗口、来源串 |
@@ -34,11 +38,12 @@ quanttide-profile-of-data-engineering/
 | `processors/` | 取数与绘图脚本 |
 | `datasets/` | 数据产出 |
 
-三条结构规则：
+四条结构规则：
 
 1. 代码在 `processors/`，数据在 `datasets/`，两者不混放。
 2. 人读的文档（`.md`）与机器读的声明（`.json`）成对出现，口径以文档为准，机器声明供工具校验。
-3. `manifest.json` 记的是本单元的全部文件（不含自身），文件增删改名都要同步；`catalog.json` 记的是全部数据产出，与 `datasets/` 一一对应。
+3. 需求、意图、规格各管一段，规格不得替意图做取舍，意图不得重述市场调研。
+4. `manifest.json` 记的是本单元的全部文件（不含自身），文件增删改名都要同步；`catalog.json` 记的是全部数据产出，与 `datasets/` 一一对应。
 
 ## 配方单元一览
 

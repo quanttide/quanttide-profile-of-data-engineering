@@ -4,9 +4,11 @@
 
 ```
 price-index/
+├── requirement.md        市场需求与数据要求
+├── intent.md             意图：取舍与理由、未决与待验证、变更传导
+├── intent.json           机器可读的意图决定
 ├── blueprint.md          获取方式与口径说明
 ├── blueprint.json        机器可读的取数步骤
-├── requirement.md        市场需求与数据要求
 ├── contract.md           数据契约与交付要求
 ├── contract.json         机器可校验的契约
 ├── pipeline.json         取数流程声明

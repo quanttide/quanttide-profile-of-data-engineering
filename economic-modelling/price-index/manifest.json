@@ -11,8 +11,8 @@
     },
     {
       "name": "blueprint.md",
-      "bytes": 8697,
-      "sha256": "969bd376d9a8ce1784a4ae359318343981f30d28f1033ac7be1aa57ba99e7dd4"
+      "bytes": 8850,
+      "sha256": "77a9b5f9c3d48312791970405cf44704b8b079670230fd77d54b185a1bcb39d0"
     },
     {
       "name": "catalog.json",
@@ -26,8 +26,8 @@
     },
     {
       "name": "contract.md",
-      "bytes": 5274,
-      "sha256": "a367a768e4c8a99a7ca243d0d1a7891f03caf9ca018edbd1185294a0d179b3a3"
+      "bytes": 5561,
+      "sha256": "c641307026876f83d80bc84960412f7f9b348de2a5fd8789e962a2e206231043"
     },
     {
       "name": "datasets/chart.svg",
@@ -38,6 +38,16 @@
       "name": "datasets/cpi-monthly-index.json",
       "bytes": 3234,
       "sha256": "14b301bc0ce756c648dd315ffee5adc6dcf4c6102c8d7d2f04ce7deffb98ca18"
+    },
+    {
+      "name": "intent.json",
+      "bytes": 3700,
+      "sha256": "459b7ae39375ec00c7c141be5bf409a13b48034f0259170bb19675753c6f9b2e"
+    },
+    {
+      "name": "intent.md",
+      "bytes": 2842,
+      "sha256": "6c1ea9eee05b54617ec584e14b35345393928d406cd113cd607ea5fdd4c31cae"
     },
     {
       "name": "pipeline.json",
@@ -87,5 +97,5 @@
       "evidence": "来源标注与声明的「国家统计局（东方财富数据中心转载）」一致 12/12；不一致 0 个，其中漏写转载链路 0 个"
     }
   ],
-  "inventory_at": "2026-12-11T03:37:27Z"
+  "inventory_at": "2026-12-11T03:41:18Z"
 }
