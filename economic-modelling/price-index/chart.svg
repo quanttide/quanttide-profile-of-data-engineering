@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620">
+<rect width="1040" height="620" fill="#ffffff"/>
+<text x="78" y="52" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="27" fill="#16181d">居民消费价格指数（全国，同比）</text>
+<text x="78" y="82" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="15" fill="#5b626d">上年同月=100 · 2025-12 至 2026-11 · 12 期</text>
+<line x1="78" y1="512.0" x2="1006" y2="512.0" stroke="#c9ced8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="66" y="517.0" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="14" fill="#5b626d">99.8</text>
+<line x1="78" y1="445.3" x2="1006" y2="445.3" stroke="#c9ced8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="66" y="450.3" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="14" fill="#5b626d">100.1</text>
+<line x1="78" y1="378.7" x2="1006" y2="378.7" stroke="#c9ced8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="66" y="383.7" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="14" fill="#5b626d">100.4</text>
+<line x1="78" y1="312.0" x2="1006" y2="312.0" stroke="#c9ced8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="66" y="317.0" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="14" fill="#5b626d">100.7</text>
+<line x1="78" y1="245.3" x2="1006" y2="245.3" stroke="#c9ced8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="66" y="250.3" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="14" fill="#5b626d">101</text>
+<line x1="78" y1="178.7" x2="1006" y2="178.7" stroke="#c9ced8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="66" y="183.7" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="14" fill="#5b626d">101.3</text>
+<line x1="78" y1="112.0" x2="1006" y2="112.0" stroke="#c9ced8" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="66" y="117.0" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="14" fill="#5b626d">101.6</text>
+<text x="1006" y="459.6" text-anchor="end" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#8d94a1">100 = 与上年同月持平</text>
+<polygon points="78,512.0 78.0,289.8 162.4,423.1 246.7,178.7 331.1,245.3 415.5,200.9 499.8,200.9 584.2,245.3 668.5,356.4 752.9,289.8 837.3,267.6 921.6,312.0 1006.0,334.2 1006,512.0" fill="#1f6feb" opacity="0.07"/>
+<polyline points="78.0,289.8 162.4,423.1 246.7,178.7 331.1,245.3 415.5,200.9 499.8,200.9 584.2,245.3 668.5,356.4 752.9,289.8 837.3,267.6 921.6,312.0 1006.0,334.2" fill="none" stroke="#1f6feb" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="78.0" cy="289.8" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="78.0" y="275.8" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">100.8</text>
+<circle cx="162.4" cy="423.1" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="162.4" y="449.1" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">100.2</text>
+<circle cx="246.7" cy="178.7" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="246.7" y="164.7" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">101.3</text>
+<circle cx="331.1" cy="245.3" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="331.1" y="271.3" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">101</text>
+<circle cx="415.5" cy="200.9" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="415.5" y="186.9" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">101.2</text>
+<circle cx="499.8" cy="200.9" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="499.8" y="186.9" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">101.2</text>
+<circle cx="584.2" cy="245.3" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="584.2" y="231.3" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">101</text>
+<circle cx="668.5" cy="356.4" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="668.5" y="382.4" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">100.5</text>
+<circle cx="752.9" cy="289.8" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="752.9" y="275.8" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">100.8</text>
+<circle cx="837.3" cy="267.6" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="837.3" y="253.6" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">100.9</text>
+<circle cx="921.6" cy="312.0" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="921.6" y="298.0" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">100.7</text>
+<circle cx="1006.0" cy="334.2" r="4.6" fill="#ffffff" stroke="#1f6feb" stroke-width="2.4"/>
+<text x="1006.0" y="360.2" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13.5" fill="#16181d">100.6</text>
+<line x1="78" y1="512" x2="1006" y2="512" stroke="#c9ced8" stroke-width="1"/>
+<text x="78.0" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2025-12</text>
+<text x="162.4" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-01</text>
+<text x="246.7" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-02</text>
+<text x="331.1" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-03</text>
+<text x="415.5" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-04</text>
+<text x="499.8" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-05</text>
+<text x="584.2" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-06</text>
+<text x="668.5" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-07</text>
+<text x="752.9" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-08</text>
+<text x="837.3" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-09</text>
+<text x="921.6" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-10</text>
+<text x="1006.0" y="538" text-anchor="middle" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="13" fill="#5b626d">2026-11</text>
+<line x1="78" y1="580" x2="1006" y2="580" stroke="#e5e8ee" stroke-width="1"/>
+<text x="78" y="604" font-family="'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="12.5" fill="#8d94a1">来源：国家统计局（东方财富数据中心转载） · 采集于 2026-12-09T11:38:11Z</text>
+</svg>
