@@ -42,7 +42,7 @@
 |:--|:--|:--|
 | `datasets/cpi-monthly-index.json` | 定稿序列，含原始字面量与取数时点 | 重跑后逐点比对 |
 | `manifest.json` | 交付包清单与五条验收标准的判定与证据 | 每条标准有结论与证据 |
-| `verify.json` | 取数入口、窗口、来源声明 | 声明的入口可执行，窗口与来源与契约一致 |
+| `processors/workflow.json` | 取数流程声明：入口、窗口、来源 | 声明的入口可执行，窗口与来源与契约一致 |
 | `datasets/chart.svg` | 当期折线图 | 数据变更后重绘，不单独维护 |
 | `contract.json` | 机器可校验的契约 | 与本文件同源 |
 | `blueprint.md` | 获取方式与口径说明 | 与本文件无冲突 |
