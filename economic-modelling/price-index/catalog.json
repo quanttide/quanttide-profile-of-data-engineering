@@ -1,0 +1,36 @@
+{
+  "recipe": "cpi-monthly-index",
+  "category": "economic-modelling",
+  "unit": "price-index",
+  "cataloged_at": "2026-12-11T03:36:20Z",
+  "source": "国家统计局（东方财富数据中心转载）",
+  "keywords": [
+    "RPT_ECONOMY_CPI"
+  ],
+  "datasets": [
+    {
+      "name": "cpi-monthly-index.json",
+      "path": "datasets/cpi-monthly-index.json",
+      "bytes": 3234,
+      "sha256": "14b301bc0ce756c648dd315ffee5adc6dcf4c6102c8d7d2f04ce7deffb98ca18",
+      "recipe": "cpi-monthly-index",
+      "collected_at": "2026-12-09T11:46:28Z",
+      "count": 12,
+      "period_from": "2025-12",
+      "period_to": "2026-11",
+      "indicator": "居民消费价格指数（全国，同比）",
+      "unit": "上年同月=100",
+      "source": "国家统计局（东方财富数据中心转载）",
+      "fields": [
+        "period",
+        "indicator",
+        "value",
+        "unit",
+        "source",
+        "raw"
+      ],
+      "chart": "datasets/chart.svg",
+      "chart_sha256": "89c630be286451657552a2bb05d1a76206bf0b2b3ace07f04de1dfbb44d27b5c"
+    }
+  ]
+}

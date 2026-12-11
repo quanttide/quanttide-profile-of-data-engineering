@@ -5,14 +5,59 @@
   "progress": "5/5",
   "files": [
     {
+      "name": "blueprint.json",
+      "bytes": 1620,
+      "sha256": "7f79b5f134d89f043d0bd73e90b09868d29a7f148cf4ef42d993590205234832"
+    },
+    {
+      "name": "blueprint.md",
+      "bytes": 8697,
+      "sha256": "969bd376d9a8ce1784a4ae359318343981f30d28f1033ac7be1aa57ba99e7dd4"
+    },
+    {
+      "name": "catalog.json",
+      "bytes": 1070,
+      "sha256": "44c8e02d97b4827345d6ee0762b47f5449c7eb1f3bc8249412f0358c0f2f3bbd"
+    },
+    {
       "name": "contract.json",
       "bytes": 2776,
       "sha256": "fc19aa4a5def03feeec9b4706dc6fd95d021043321f94e2ab1da3fc483d3bf6e"
     },
     {
-      "name": "cpi-monthly-index.json",
+      "name": "contract.md",
+      "bytes": 5274,
+      "sha256": "a367a768e4c8a99a7ca243d0d1a7891f03caf9ca018edbd1185294a0d179b3a3"
+    },
+    {
+      "name": "datasets/chart.svg",
+      "bytes": 7882,
+      "sha256": "89c630be286451657552a2bb05d1a76206bf0b2b3ace07f04de1dfbb44d27b5c"
+    },
+    {
+      "name": "datasets/cpi-monthly-index.json",
       "bytes": 3234,
       "sha256": "14b301bc0ce756c648dd315ffee5adc6dcf4c6102c8d7d2f04ce7deffb98ca18"
+    },
+    {
+      "name": "pipeline.json",
+      "bytes": 167,
+      "sha256": "8ad8c361d2d7c05fa184d6cd3a90097d6b7535ffd13bcb07231e0c07b3a7fc5a"
+    },
+    {
+      "name": "processors/draw_chart.py",
+      "bytes": 4950,
+      "sha256": "76516e02668c12f4ad13d963079f884ca5f1ad24722b90b3247c5a49f98b8c8a"
+    },
+    {
+      "name": "processors/fetch_cpi.py",
+      "bytes": 4584,
+      "sha256": "8f556793a2db570b3e84c7c0221dc6011bed2bd52908a70bb3365f8c37556fb8"
+    },
+    {
+      "name": "requirement.md",
+      "bytes": 6212,
+      "sha256": "f317f557127bbfac33c787f9efe6448b8934eae38b2bba725e945023b106a0a3"
     }
   ],
   "judgments": [
@@ -41,5 +86,6 @@
       "passed": true,
       "evidence": "来源标注与声明的「国家统计局（东方财富数据中心转载）」一致 12/12；不一致 0 个，其中漏写转载链路 0 个"
     }
-  ]
+  ],
+  "inventory_at": "2026-12-11T03:37:27Z"
 }
